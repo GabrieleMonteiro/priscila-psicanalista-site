@@ -65,6 +65,26 @@ const translations = {
     "Role para conhecer a Priscila": "Scroll to discover Priscila",
     "role para descobrir": "scroll to discover",
 
+    // Novas seções
+    "Credenciais": "Credentials",
+    "Formação e trajetória": "Education and professional background",
+    "Minhas": "My",
+    "credenciais.": "credentials.",
+    "Conheça os documentos de associação ao Conselho Brasileiro de Psicanálise Clínica (CBPC).": "Explore my membership documents from the Brazilian Council of Clinical Psychoanalysis (CBPC).",
+    "Credencial — frente": "Credential — front",
+    "Credencial — verso": "Credential — back",
+    "Certificado de associado": "Membership certificate",
+    "Ampliar documento": "View full document",
+    "Escolha o endereço de atendimento presencial mais perto de você.": "Choose the in-person consultation location nearest to you.",
+    "Unidade 1": "Location 1",
+    "Unidade 2": "Location 2",
+    "Conecte-se comigo": "Connect with me",
+    "Onde me encontrar": "Where to find me",
+    "Onde me": "Where to",
+    "encontrar.": "find me.",
+    "Conheça também meus perfis nas plataformas de atendimento e informações profissionais.": "Explore my profiles on professional information and appointment platforms.",
+    "Conheça meu perfil profissional": "Explore my professional profile",
+
     // Sobre mim
     "Prazer, sou a Priscila": "Nice to meet you, I'm Priscila",
     "Por trás de cada história,": "Behind every story,",
@@ -75,10 +95,10 @@ const translations = {
     "03 / Especialidade": "03 / Specialty",
 
     "Quem sou eu?": "Who am I?",
-    "Me chamo Priscila e sou psicanalista. Acredito na importância de um espaço em que cada pessoa possa falar livremente, no seu próprio tempo, sem julgamentos.": "My name is Priscila, and I am a psychoanalyst. I believe in the importance of a space where everyone can speak freely, at their own pace, without judgment.",
+    "Me chamo Priscila e sou psicanalista e palestrante. Acredito na importância de um espaço em que cada pessoa possa falar livremente, no seu próprio tempo, sem julgamentos.": "My name is Priscila, and I am a psychoanalyst and speaker. I believe in the importance of a space where everyone can speak freely, at their own pace, without judgment.",
     "Meu trabalho é oferecer uma escuta atenta e acolhedora, respeitando a singularidade de cada trajetória e construindo, junto com você, um espaço de reflexão.": "My work is to offer attentive and supportive listening, respecting each person's unique journey and creating a space for reflection together with you.",
     "Formação - CEP/Mackenzie/Libano": "Education - CEP/Mackenzie/Lebanon",
-    "Registro profissional - CBP: 2022-6037": "Professional registration - CBP: 2022-6037",
+    "Registro de associação - CBPC: 2022-6037": "Association registration - CBPC: 2022-6037",
     "Vamos conversar": "Let's talk",
 
     "Onde me localizar": "Where to find me",
@@ -209,7 +229,14 @@ const translations = {
     "Envie uma mensagem para iniciar a conversa.": "Send a message to start the conversation.",
     "Voltar ao início ↑": "Back to top ↑",
     "PSICANALISTA": "PSYCHOANALYST",
-    "Priscila Monteiro. Todos os direitos reservados.": "Priscila Monteiro. All rights reserved."
+    "Priscila Monteiro. Todos os direitos reservados.": "Priscila Monteiro. All rights reserved.",
+
+
+"Minha": "My",
+"credencial.": "credential.",
+"Credencial": "Credential",
+"Conheça meu documento de associação ao Conselho Brasileiro de Psicanálise Clínica (CBPC).": "Explore my membership credential from the Brazilian Council of Clinical Psychoanalysis (CBPC)."
+
   }
 };
 
@@ -284,6 +311,9 @@ document.addEventListener("DOMContentLoaded", () => {
     },
 
     "alt": {
+      "Certificado de associado ao CBPC": "CBPC membership certificate",
+      "Verso da credencial de associação": "Back of membership credential",
+      "Frente da credencial de associação": "Front of membership credential",
       "Logo de Priscila": "Priscila's logo",
       "Ambiente tranquilo e acolhedor com luz natural": "A peaceful and welcoming space with natural light",
       "Priscila, psicanalista": "Priscila, psychoanalyst",
@@ -531,64 +561,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
   });
-
-
-  // =========================================
-  // GOOGLE MAPS
-  // =========================================
-
-  // Pesquisa pelo nome profissional junto com o endereço.
-  const mapsSearch = `Psicanalista Priscila Monteiro, ${SITE_CONFIG.address}`;
-
-  const mapsUrl = SITE_CONFIG.address.trim()
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsSearch)}`
-    : "";
-
-  document.querySelectorAll("[data-maps]").forEach(link => {
-
-    if (mapsUrl) {
-
-      link.href = mapsUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-
-    } else {
-
-      link.href = "#localizacao";
-
-    }
-
-  });
-
-  const addressText = document.querySelector("#address-text");
-
-  if (addressText && SITE_CONFIG.address.trim()) {
-    addressText.textContent = SITE_CONFIG.address;
-  }
-
-  // Mapa incorporado.
-  const mapPlaceholder = document.querySelector(".map-placeholder");
-
-  if (mapPlaceholder && SITE_CONFIG.address.trim()) {
-
-    const mapFrame = document.createElement("iframe");
-
-    mapFrame.src =
-      `https://www.google.com/maps?q=${encodeURIComponent(mapsSearch)}&output=embed`;
-
-    mapFrame.title = currentLanguage === "en"
-      ? "Location map: Priscila Monteiro"
-      : "Mapa de localização: Priscila Monteiro";
-
-    mapFrame.loading = "lazy";
-    mapFrame.referrerPolicy = "no-referrer-when-downgrade";
-    mapFrame.style.width = "100%";
-    mapFrame.style.height = "340px";
-    mapFrame.style.border = "0";
-
-    mapPlaceholder.replaceWith(mapFrame);
-
-  }
 
 
   // =========================================
