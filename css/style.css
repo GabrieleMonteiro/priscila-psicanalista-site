@@ -1988,3 +1988,878 @@ html[lang="en"] .hero-copy h1 {
     display: none !important;
   }
 }
+
+/* CREDENCIAIS, PERFIS PROFISSIONAIS E DUAS LOCALIZAÇÕES */
+.story-image.portrait-placeholder img {
+  object-fit: contain;
+  object-position: center;
+}
+.story-card:hover .story-image.portrait-placeholder img {
+  transform: none;
+}
+.credentials, .professional-profiles { background: var(--paper); }
+.credentials .section-heading p, .professional-profiles .section-heading p { color: var(--muted); }
+.credentials-grid, .location-options, .profile-links {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.credentials-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.credential-card, .profile-link {
+  padding: 20px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+.credential-card > a:first-child { display: block; background: white; }
+.credential-card img { width: 100%; height: auto; aspect-ratio: 1.55; object-fit: contain; }
+.credential-card h3, .location-option h3, .profile-link h3 { font-size: 21px; margin: 12px 0 8px; }
+.credential-card .text-link { margin-top: 8px; }
+.location-option { display: flex; flex-direction: column; min-width: 0; }
+.location-option-copy { padding: 16px; flex: 1; }
+.location-option address { font-style: normal; color: var(--muted); margin: 0 0 20px; }
+.location-option iframe { width: 100%; height: 280px; border: 0; display: block; }
+.location-option .button { white-space: normal; }
+.profile-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: background .2s; }
+.profile-link:hover { background: var(--beige); }
+.profile-link h3, .profile-link p { margin: 0; }
+.profile-link p { color: var(--muted); font-size: 13px; }
+.profile-link > span { color: var(--moss); font-size: 25px; }
+@media (max-width: 800px) {
+  .credentials-grid, .location-options, .profile-links { grid-template-columns: 1fr; }
+  .credential-card { max-width: 600px; width: 100%; margin-inline: auto; }
+}
+
+/* =========================================
+   AJUSTE DA SEÇÃO DE LOCALIZAÇÃO
+   ========================================= */
+
+#localizacao {
+  padding-top: 45px;
+  padding-bottom: 45px;
+}
+
+/* Espaçamento do cabeçalho */
+#localizacao .section-heading {
+  max-width: 100%;
+  margin-bottom: 24px;
+}
+
+/* Tamanho do título */
+#localizacao .location-copy h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.2;
+  margin-top: 12px;
+  margin-bottom: 14px;
+}
+
+/* Texto descritivo */
+#localizacao .location-copy > p {
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+/* Informação sobre atendimento online */
+#localizacao .online-note {
+  margin: 10px 0 0 !important;
+}
+
+/* Espaçamento entre as unidades */
+#localizacao .location-options {
+  gap: 20px;
+}
+
+/* Cards das unidades */
+#localizacao .map-card {
+  padding: 8px;
+}
+
+#localizacao .location-option-copy {
+  padding: 12px;
+}
+
+/* Títulos das unidades */
+#localizacao .location-option h3 {
+  font-size: 19px;
+  margin: 8px 0;
+}
+
+/* Endereços */
+#localizacao .location-option address {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Botões */
+#localizacao .location-option .button {
+  padding: 12px 18px;
+  min-height: 40px;
+  font-size: 11px;
+}
+
+/* Altura dos mapas */
+#localizacao .location-option iframe {
+  height: 190px;
+}
+
+/* Ajuste para notebooks com telas menores */
+@media (min-width: 801px) and (max-height: 900px) {
+  #localizacao {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  #localizacao .location-option iframe {
+    height: 160px;
+  }
+}
+
+/* Ajuste para celulares */
+@media (max-width: 800px) {
+  #localizacao {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  #localizacao .location-option iframe {
+    height: 220px;
+  }
+}
+
+/* =========================================
+   IDENTIDADE VISUAL DA BARRA SUPERIOR
+========================================= */
+
+.site-header .brand {
+  gap: 16px;
+}
+
+/* Tamanho da logo */
+.site-header .brand-mark {
+  width: 88px;
+  height: 88px;
+}
+
+/* Nome Priscila Monteiro */
+.site-header .brand-name {
+  font-size: 32px;
+  letter-spacing: -0.5px;
+}
+
+/* Identificação PSICANALISTA */
+.site-header .brand-name small {
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+/* Altura da barra superior */
+.site-header .nav-wrap {
+  min-height: 106px;
+}
+
+/* Ajuste para notebooks */
+@media (min-width: 701px) and (max-width: 1280px) {
+  .site-header .brand-mark {
+    width: 76px;
+    height: 76px;
+  }
+
+  .site-header .brand-name {
+    font-size: 27px;
+  }
+
+  .site-header .brand-name small {
+    font-size: 12px;
+  }
+}
+
+/* Ajuste para celulares */
+@media (max-width: 700px) {
+  .site-header .brand {
+    gap: 10px;
+  }
+
+  .site-header .brand-mark {
+    width: 56px;
+    height: 56px;
+  }
+
+  .site-header .brand-name {
+    font-size: 21px;
+  }
+
+  .site-header .brand-name small {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .site-header .nav-wrap {
+    min-height: 76px;
+  }
+}
+
+/* =========================================
+   AJUSTE DA SEÇÃO DE CREDENCIAIS
+========================================= */
+
+.credentials-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1000px;
+  margin-inline: auto;
+  gap: 24px;
+}
+
+.credential-card {
+  padding: 18px;
+  text-align: center;
+}
+
+.credential-card img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  background: white;
+}
+
+.credential-card h3 {
+  font-size: 18px;
+  margin: 15px 0 4px;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 800px) {
+  .credentials-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .credential-card img {
+    height: auto;
+    max-height: 280px;
+  }
+}
+
+/* =========================================
+   IDENTIDADE VISUAL DO CABEÇALHO
+========================================= */
+
+.site-header .nav-wrap {
+  width: min(1480px, calc(100% - 48px));
+  min-height: 120px;
+  gap: 20px;
+}
+
+.site-header .brand {
+  gap: 18px;
+}
+
+/* Logo */
+.site-header .brand-mark {
+  width: 110px;
+  height: 110px;
+}
+
+/* Nome Priscila Monteiro */
+.site-header .brand-name {
+  font-size: 38px;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+}
+
+/* PSICANALISTA */
+.site-header .brand-name small {
+  font-size: 16px;
+  letter-spacing: 3.5px;
+  margin-top: 10px;
+}
+
+/* Espaçamento dos itens do menu */
+.site-header .main-nav {
+  gap: 18px;
+}
+
+/* Ajuste para notebooks */
+@media (min-width: 701px) and (max-width: 1280px) {
+  .site-header .brand-mark {
+    width: 96px;
+    height: 96px;
+  }
+
+  .site-header .brand-name {
+    font-size: 32px;
+  }
+
+  .site-header .brand-name small {
+    font-size: 13px;
+  }
+
+  .site-header .main-nav {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .site-header .nav-wrap {
+    min-height: 110px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Ajuste para celulares */
+@media (max-width: 700px) {
+  .site-header .nav-wrap {
+    width: calc(100% - 30px);
+    min-height: 90px;
+  }
+
+  .site-header .brand {
+    gap: 10px;
+  }
+
+  .site-header .brand-mark {
+    width: 65px;
+    height: 65px;
+  }
+
+  .site-header .brand-name {
+    font-size: clamp(17px, 5vw, 24px);
+  }
+
+  .site-header .brand-name small {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .site-header .main-nav {
+    top: 100%;
+    gap: 0;
+    max-height: calc(100svh - 100px);
+  }
+}
+
+/* =========================================
+   CREDENCIAL PROFISSIONAL
+========================================= */
+
+#credenciais {
+  padding: 65px 0;
+  background: var(--paper);
+}
+
+/* Organização lado a lado */
+.credential-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 7%;
+}
+
+/* Texto */
+.credential-copy {
+  margin: 0;
+}
+
+.credential-copy h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.25;
+  margin: 18px 0 22px;
+}
+
+.credential-copy p {
+  max-width: 400px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Imagem da credencial */
+.credential-visual {
+  width: 100%;
+  max-width: 580px;
+  justify-self: end;
+}
+
+.credential-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: var(--shadow);
+}
+
+/* Ajuste para notebooks */
+@media (min-width: 801px) and (max-height: 900px) {
+  #credenciais {
+    padding: 40px 0;
+  }
+
+  .credential-visual {
+    max-width: 500px;
+  }
+}
+
+/* Ajuste para celulares */
+@media (max-width: 800px) {
+  #credenciais {
+    padding: 50px 0;
+  }
+
+  .credential-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .credential-visual {
+    justify-self: center;
+    max-width: 100%;
+  }
+
+  .credential-copy h2 {
+    font-size: 32px;
+  }
+}
+
+
+/* =========================================
+   NOVO DESIGN DA CREDENCIAL
+========================================= */
+
+#credenciais {
+  position: relative;
+  overflow: hidden;
+  padding: 85px 0;
+  background: linear-gradient(
+    115deg,
+    var(--cream) 0%,
+    var(--paper) 100%
+  );
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Círculo decorativo */
+#credenciais::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(140, 157, 126, .25);
+  border-radius: 50%;
+  top: -220px;
+  right: -100px;
+  pointer-events: none;
+}
+
+/* Organização da seção */
+#credenciais .credential-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 8%;
+}
+
+/* Destaque lateral do texto */
+#credenciais .credential-copy {
+  padding: 20px 0 20px 28px;
+  border-left: 3px solid var(--sage);
+  margin: 0;
+}
+
+#credenciais .credential-copy h2 {
+  font-size: clamp(32px, 3.5vw, 46px);
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+/* Linha decorativa abaixo do título */
+#credenciais .credential-copy h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: var(--sage);
+  margin-top: 22px;
+}
+
+#credenciais .credential-copy p {
+  max-width: 410px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* Moldura da credencial */
+#credenciais .credential-visual {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 580px;
+  padding: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+}
+
+/* Segunda moldura decorativa */
+#credenciais .credential-visual::after {
+  content: "";
+  position: absolute;
+  inset: 12px -13px -13px 12px;
+  border: 1px solid var(--sage);
+  border-radius: 5px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#credenciais .credential-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+/* Responsividade */
+@media (max-width: 800px) {
+  #credenciais {
+    padding: 50px 0;
+  }
+
+  #credenciais .credential-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  #credenciais .credential-copy {
+    padding-left: 20px;
+  }
+
+  #credenciais .credential-visual {
+    justify-self: center;
+    width: calc(100% - 14px);
+  }
+}
+
+/* =========================================
+   PROPORÇÕES DO MENU SUPERIOR
+========================================= */
+
+/* Espaçamento geral */
+.site-header .nav-wrap {
+  width: min(96%, 1700px);
+  gap: 25px;
+}
+
+/* Links do menu */
+.site-header .main-nav > a:not(.nav-cta) {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Espaçamento dos links */
+.site-header .main-nav {
+  gap: 20px;
+}
+
+/* Botão Agendar conversa */
+.site-header .nav-cta {
+  font-size: 14px;
+  padding: 16px 22px;
+  min-height: 50px;
+  white-space: nowrap;
+}
+
+/* Seletor Navegar pela página */
+.site-header .custom-select-trigger {
+  font-size: 14px;
+  min-height: 50px;
+  padding: 12px 15px;
+}
+
+/* Opções do seletor */
+.site-header .custom-select-options button {
+  font-size: 14px;
+  padding: 12px 15px;
+}
+
+/* Botão de idioma */
+.site-header .utility-button {
+  width: 45px;
+  height: 45px;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Espaçamento entre os controles */
+.site-header .header-tools {
+  gap: 12px;
+}
+
+/* Notebooks e telas intermediárias */
+@media (min-width: 701px) and (max-width: 1450px) {
+  .site-header .nav-wrap {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 0;
+    gap: 12px;
+  }
+
+  .site-header .main-nav {
+    flex: 1 1 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .site-header .main-nav > a:not(.nav-cta) {
+    font-size: 13px;
+  }
+
+  .site-header .nav-cta,
+  .site-header .custom-select-trigger {
+    font-size: 12px;
+    padding: 12px 15px;
+  }
+}
+
+/* Celulares */
+@media (max-width: 700px) {
+  .site-header .nav-wrap {
+    width: calc(100% - 30px);
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .site-header .main-nav {
+    top: 100%;
+    gap: 0;
+  }
+
+  .site-header .main-nav > a:not(.nav-cta) {
+    font-size: 14px;
+  }
+
+  .site-header .header-tools {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   TÍTULO DA PÁGINA INICIAL
+========================================= */
+
+.hero-copy h1,
+html[lang="en"] .hero-copy h1 {
+  font-size: clamp(25px, 2.4vw, 34px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.7px;
+  margin: 22px 0 20px;
+}
+
+/* Parte em verde e itálico */
+.hero-copy h1 em {
+  font-weight: 400;
+}
+
+/* Texto descritivo */
+.hero-copy > p {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* Espaçamento dos botões */
+.hero-copy .hero-actions {
+  margin-top: 25px;
+}
+
+/* Celulares */
+@media (max-width: 700px) {
+  .hero-copy h1,
+  html[lang="en"] .hero-copy h1 {
+    font-size: clamp(23px, 6vw, 29px);
+    line-height: 1.3;
+  }
+
+  .hero-copy > p {
+    font-size: 13px;
+  }
+}
+/* =========================================
+   CABEÇALHO - ELEMENTOS DA DIREITA MAIORES
+========================================= */
+
+/* Links do menu */
+.site-header .main-nav > a:not(.nav-cta) {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Espaçamento entre os links */
+.site-header .main-nav {
+  gap: 28px;
+}
+
+/* Botão "Agendar conversa" */
+.site-header .nav-cta {
+  font-size: 18px;
+  font-weight: 600;
+  padding: 18px 28px;
+  min-height: 60px;
+  border-radius: 6px;
+}
+
+/* Caixa "Navegar pela página" */
+.site-header .custom-select-trigger {
+  font-size: 18px;
+  min-height: 60px;
+  padding: 16px 22px;
+  min-width: 230px;
+}
+
+/* Opções internas do seletor */
+.site-header .custom-select-options button {
+  font-size: 16px;
+  padding: 14px 18px;
+}
+
+/* Botão de idioma */
+.site-header .utility-button {
+  width: 56px;
+  height: 56px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Distância entre seletor e botão de idioma */
+.site-header .header-tools {
+  gap: 16px;
+}
+.site-header .nav-wrap {
+  min-height: 128px;
+}
+
+/* =========================================
+   CORREÇÃO DO ESPAÇAMENTO DO CABEÇALHO
+========================================= */
+
+@media (min-width: 901px) {
+
+  .site-header .nav-wrap {
+    width: 97%;
+    max-width: none;
+    gap: 14px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  /* Preserva a logo e o nome */
+  .site-header .brand {
+    flex-shrink: 0;
+  }
+
+  /* Aproxima os itens do menu */
+  .site-header .main-nav {
+    gap: 15px;
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  /* Mantém o tamanho do texto */
+  .site-header .main-nav > a {
+    white-space: nowrap;
+  }
+
+  /* Botão de agendamento */
+  .site-header .nav-cta {
+    padding: 14px 18px;
+    min-height: 54px;
+    flex-shrink: 0;
+  }
+
+  /* Seletor de navegação */
+  .site-header .custom-select-trigger {
+    width: 215px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 12px 10px;
+    white-space: nowrap;
+  }
+
+  /* Botão de idioma */
+  .site-header .utility-button {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  /* Organização dos controles */
+  .site-header .header-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+}
+
+/* Permite reorganizar em telas mais estreitas */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .site-header .nav-wrap {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .site-header .main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+/* CORREÇÃO DO CORTE NO CABEÇALHO */
+
+@media (min-width: 901px) {
+
+  .site-header .custom-select {
+    width: 230px;
+    flex-shrink: 0;
+  }
+
+  .site-header .custom-select-trigger {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    padding: 12px;
+    white-space: nowrap;
+  }
+
+  .site-header .header-tools {
+    width: auto;
+    flex-shrink: 0;
+    gap: 12px;
+  }
+
+  .site-header .utility-button {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .site-header .nav-wrap {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .site-header .main-nav {
+    flex: 0 1 auto;
+    gap: 15px;
+  }
+}
